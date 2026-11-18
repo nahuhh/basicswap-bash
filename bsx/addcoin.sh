@@ -17,7 +17,7 @@ wallet_daemon_coins=(monero wownero decred)
 # electrum
 electrum_capable=(bitcoin litecoin)
 # evm coins
-evm_coins=(ethereum)
+evm_coins=(ethereum stable)
 
 manage_daemon_false() {
     jq ".chainclients.${addcoin}.manage_daemon = false" \

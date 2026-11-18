@@ -36,6 +36,7 @@ coins=$(
 	monero
 	namecoin
 	pivx
+	stable
 	wownero
 
 	EOF
@@ -67,6 +68,7 @@ if [[ -z "${MACOS}" ]]; then
         [monero]="XMR"
         [namecoin]="NMC"
         [pivx]="PIVX"
+        [stable]="STABLE"
         [wownero]="WOW"
     )
 fi
@@ -85,6 +87,7 @@ get_coin_ticker() {
         monero) echo "XMR" ;;
         namecoin) echo "NMC" ;;
         pivx) echo "PIVX" ;;
+        stable) echo "STABLE" ;;
         wownero) echo "WOW" ;;
         *) red "Invalid coin \"$1\"" && exit 1 ;;
     esac
