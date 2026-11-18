@@ -30,6 +30,7 @@ coins=$(
 	dash
 	decred
 	dogecoin
+	ethereum
 	firo
 	litecoin
 	monero
@@ -60,6 +61,7 @@ if [[ -z "${MACOS}" ]]; then
         [dash]="DASH"
         [decred]="DCR"
         [dogecoin]="DOGE"
+        [ethereum]="ETH"
         [firo]="FIRO"
         [litecoin]="LTC"
         [monero]="XMR"
@@ -77,6 +79,7 @@ get_coin_ticker() {
         dash) echo "DASH" ;;
         decred) echo "DCR" ;;
         dogecoin) echo "DOGE" ;;
+        ethereum) echo "ETH" ;;
         firo) echo "FIRO" ;;
         litecoin) echo "LTC" ;;
         monero) echo "XMR" ;;
