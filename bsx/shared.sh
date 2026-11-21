@@ -25,6 +25,7 @@ green() { echo -e "\e[32;1m$*\e[0m"; }
 coins=$(
     cat <<- EOF
 
+	arc
 	bitcoin
 	bitcoincash
 	dash
@@ -57,6 +58,7 @@ networks=$(
 if [[ -z "${MACOS}" ]]; then
     declare -A coin_map
     coin_map=(
+        [arc]="ARC"
         [bitcoin]="BTC"
         [bitcoincash]="BCH"
         [dash]="DASH"
@@ -76,6 +78,7 @@ fi
 # Coin map (Bash 3.2 compatible for MacOS)
 get_coin_ticker() {
     case "$1" in
+        arc) echo "ARC" ;;
         bitcoin) echo "BTC" ;;
         bitcoincash) echo "BCH" ;;
         dash) echo "DASH" ;;
