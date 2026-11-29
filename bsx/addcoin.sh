@@ -16,6 +16,8 @@ local_only=(namecoin litecoin pivx bitcoincash firo)
 wallet_daemon_coins=(monero wownero decred)
 # electrum
 electrum_capable=(bitcoin litecoin)
+# evm coins
+evm_coins=(ethereum stable arc)
 
 manage_daemon_false() {
     jq ".chainclients.${addcoin}.manage_daemon = false" \
@@ -60,6 +62,18 @@ for coin in "${electrum_capable[@]}"; do
                 fi
             fi
         fi
+    fi
+done
+
+for coin in "${evm_coins[@]}"; do
+    if [[ "${coin}" = "${addcoin}" ]]; then
+        skip=1
+        read -p "Use your own ${addcoin} RPC URL instead of the default public nodes? [y/N]: " custom_rpc
+        if [[ "${custom_rpc}" =~ ^[yY]$ ]]; then
+            read -p "Enter the RPC URL (https://... or http:// for a local node): " rpc_url
+            export "${ticker}_RPC_URL"="${rpc_url}"
+        fi
+        break
     fi
 done
 

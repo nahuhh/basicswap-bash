@@ -25,16 +25,19 @@ green() { echo -e "\e[32;1m$*\e[0m"; }
 coins=$(
     cat <<- EOF
 
+	arc
 	bitcoin
 	bitcoincash
 	dash
 	decred
 	dogecoin
+	ethereum
 	firo
 	litecoin
 	monero
 	namecoin
 	pivx
+	stable
 	wownero
 
 	EOF
@@ -55,16 +58,19 @@ networks=$(
 if [[ -z "${MACOS}" ]]; then
     declare -A coin_map
     coin_map=(
+        [arc]="ARC"
         [bitcoin]="BTC"
         [bitcoincash]="BCH"
         [dash]="DASH"
         [decred]="DCR"
         [dogecoin]="DOGE"
+        [ethereum]="ETH"
         [firo]="FIRO"
         [litecoin]="LTC"
         [monero]="XMR"
         [namecoin]="NMC"
         [pivx]="PIVX"
+        [stable]="STABLE"
         [wownero]="WOW"
     )
 fi
@@ -72,16 +78,19 @@ fi
 # Coin map (Bash 3.2 compatible for MacOS)
 get_coin_ticker() {
     case "$1" in
+        arc) echo "ARC" ;;
         bitcoin) echo "BTC" ;;
         bitcoincash) echo "BCH" ;;
         dash) echo "DASH" ;;
         decred) echo "DCR" ;;
         dogecoin) echo "DOGE" ;;
+        ethereum) echo "ETH" ;;
         firo) echo "FIRO" ;;
         litecoin) echo "LTC" ;;
         monero) echo "XMR" ;;
         namecoin) echo "NMC" ;;
         pivx) echo "PIVX" ;;
+        stable) echo "STABLE" ;;
         wownero) echo "WOW" ;;
         *) red "Invalid coin \"$1\"" && exit 1 ;;
     esac
